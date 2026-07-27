@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     '/Users/ethanbraverman/school coding/CIS5-Final/main'
+relocations:     []
+...
