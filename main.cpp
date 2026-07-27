@@ -17,6 +17,8 @@ void dealCard(Card deck[], int& deckIndex, Card hand[], int& handSize){
     handSize++;
     deckIndex++;
 }
+
+
 void printHand(const Card arr[], int size){
     // print array
     for (int i=0; i<size; i++){
@@ -32,12 +34,11 @@ void printHand(const Card arr[], int size){
 void shuffleDeck(Card arr[]){
     //bubble sort except swap with rand index
     for (int i = 51; i > 0; i--) {
-        int j = rand() % (i + 1);
+        int j= rand() % (i + 1);
         Card temp = arr[i];
         arr[i] = arr[j];
         arr[j] = temp;
     }
-    //ai assisted
 }
 
 void buildDeck(Card arr[]){
@@ -56,7 +57,7 @@ void buildDeck(Card arr[]){
             index++;
         }
     }
-    //ai gen
+    //ai assisted
 }
 
 int handTotal(Card arr[], int size){
@@ -68,10 +69,12 @@ int handTotal(Card arr[], int size){
 }
 
 int main(){
+
     srand(time(0)); 
     const int max=12;
     int play=1;
     int balance=100;
+
     while (play==1 && balance>0){
         Card deck[52];
         buildDeck(deck);
@@ -82,11 +85,12 @@ int main(){
         Card playerHand[max];
         Card dealerHand[max];
 
-        cout << " ---- Welcome to Blackjack ----" << endl;
-        cout << "Starting balance: " << balance << endl;
-        cout << "Enter bet amount ($): " << endl;
+        cout << endl << endl << " ---- Welcome to Blackjack ----" << endl;
+        cout << "Starting balance: $" << balance << endl;
+        cout << "Enter bet amount ($): ";
         int bet;
         cin >> bet;
+        cout << endl;
         while (bet>balance || bet<=0){
             if (bet>balance){
                 cout << "You don't have enough in your balance!" << endl;
@@ -160,8 +164,12 @@ int main(){
         }
 
         cout << endl << "New balance: $" << balance <<endl;
-        cout << "Would you like to play again? 1 for yes, 2 for no: ";
-        cin >> play;
+        if (balance==0){
+            cout <<"Sorry, you're out of money! But we'll give you 10$ if you want to keep playing." << endl;
+            balance+=10;
+        }
+    cout << "Would you like to play again? 1 for yes, 2 for no: ";
+    cin >> play;
     }
     return 0;
 }
